@@ -1,22 +1,22 @@
-// Firebase SDK
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "SUA_API_KEY",
+  apiKey: "AIzaSyAreRxD3neyPB3Zr-5_xfs1wJ_HnDUitDQ",
   authDomain: "eduquest-v2-f8b06.firebaseapp.com",
   projectId: "eduquest-v2-f8b06",
   storageBucket: "eduquest-v2-f8b06.firebasestorage.app",
   messagingSenderId: "488558905857",
-  appId: "1:488558905857:web:374e8689380c920588ce00"
+  appId: "1:488558905857:web:374e8689380c920588ce00",
+  measurementId: "G-F3BS0NBFME"
 };
 
 const app = initializeApp(firebaseConfig);
 
-const db = getFirestore(app);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-export { db, auth };
+export { auth, db };
