@@ -1,187 +1,115 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script type="module">
 
-<title>Login - Edu Quest</title>
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI', sans-serif;
+import {
+    getAuth,
+    signInWithEmailAndPassword
 }
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
-body{
-    min-height:100vh;
-    background:linear-gradient(135deg,#0A1128,#001F54,#034078);
-    display:flex;
-    justify-content:center;
-    align-items:center;
+import {
+    getFirestore,
+    collection,
+    getDocs
 }
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-.container{
-    width:90%;
-    max-width:450px;
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(15px);
-    padding:40px;
-    border-radius:25px;
-    box-shadow:0 0 30px rgba(0,0,0,0.4);
-    text-align:center;
-}
+const firebaseConfig = {
+  apiKey: "AIzaSyAreRxD3neyPB3Zr-5_xfs1wJ_HnDUitDQ",
+  authDomain: "eduquest-v2-f8b06.firebaseapp.com",
+  projectId: "eduquest-v2-f8b06",
+  storageBucket: "eduquest-v2-f8b06.firebasestorage.app",
+  messagingSenderId: "488558905857",
+  appId: "1:488558905857:web:374e8689380c920588ce00"
+};
 
-.logo{
-    font-size:70px;
-    margin-bottom:10px;
-}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-h1{
-    color:white;
-    margin-bottom:10px;
-}
+window.login = async function(){
 
-.subtitulo{
-    color:#d8d8d8;
-    margin-bottom:30px;
-}
+    const idAluno =
+    document.getElementById("idAluno").value.trim();
 
-.input-group{
-    text-align:left;
-    margin-bottom:20px;
-}
+    const senha =
+    document.getElementById("senha").value;
 
-label{
-    color:white;
-    display:block;
-    margin-bottom:8px;
-    font-weight:600;
-}
+    const mensagem =
+    document.getElementById("mensagem");
 
-input{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    font-size:16px;
-}
+    if(!idAluno || !senha){
 
-.botao{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:12px;
-    background:#00BFFF;
-    color:white;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
+        mensagem.style.color = "#ffb3b3";
 
-.botao:hover{
-    background:#0099cc;
-}
-
-.criarConta{
-    margin-top:20px;
-}
-
-.criarConta a{
-    color:#80dfff;
-    text-decoration:none;
-}
-
-.voltar{
-    margin-top:25px;
-}
-
-.voltar a{
-    color:#ccc;
-    text-decoration:none;
-}
-
-#mensagem{
-    margin-top:15px;
-    color:#ffcccb;
-}
-
-</style>
-</head>
-<body>
-
-<div class="container">
-
-<div class="logo">🎓</div>
-
-<h1>Edu Quest</h1>
-
-<p class="subtitulo">
-Entre para continuar sua jornada do conhecimento
-</p>
-
-<div class="input-group">
-<label>ID do Aluno</label>
-<input type="text" id="idAluno" placeholder="Ex: EQ-2A-015">
-</div>
-
-<div class="input-group">
-<label>Senha</label>
-<input type="password" id="senha" placeholder="Digite sua senha">
-</div>
-
-<button class="botao" onclick="login()">
-Entrar
-</button>
-
-<div id="mensagem"></div>
-
-<div class="criarConta">
-<a href="cadastro.html">
-Criar conta
-</a>
-</div>
-
-<div class="voltar">
-<a href="index.html">
-← Voltar
-</a>
-</div>
-
-</div>
-
-<script>
-
-function login(){
-
-    let id = document.getElementById("idAluno").value;
-    let senha = document.getElementById("senha").value;
-
-    if(id === "" || senha === ""){
-        document.getElementById("mensagem").innerHTML =
+        mensagem.innerHTML =
         "Preencha todos os campos.";
+
         return;
     }
 
-    // Firebase será conectado futuramente
+    try{
 
-    document.getElementById("mensagem").style.color = "#90ee90";
+        const usuarios =
+        await getDocs(collection(db,"usuarios"));
 
-    document.getElementById("mensagem").innerHTML =
-    "Login realizado com sucesso!";
+        let emailEncontrado = null;
 
-    setTimeout(() => {
+        usuarios.forEach((doc)=>{
 
-        window.location.href = "dashboard-aluno.html";
+            const dados = doc.data();
 
-    }, 1500);
+            if(dados.idAluno === idAluno){
+
+                emailEncontrado = dados.email;
+
+            }
+
+        });
+
+        if(!emailEncontrado){
+
+            mensagem.style.color = "#ffb3b3";
+
+            mensagem.innerHTML =
+            "ID do aluno não encontrado.";
+
+            return;
+        }
+
+        await signInWithEmailAndPassword(
+            auth,
+            emailEncontrado,
+            senha
+        );
+
+        mensagem.style.color = "#90ee90";
+
+        mensagem.innerHTML =
+        "Login realizado com sucesso!";
+
+        setTimeout(()=>{
+
+            window.location.href =
+            "painel.html";
+
+        },1000);
+
+    }
+
+    catch(erro){
+
+        mensagem.style.color = "#ffb3b3";
+
+        mensagem.innerHTML =
+        "Senha incorreta ou usuário não encontrado.";
+
+        console.error(erro);
+
+    }
 
 }
 
 </script>
-
-</body>
-</html>
