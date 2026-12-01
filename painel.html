@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel EduQuest</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+}
+
+.topo{
+    background:#2563eb;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:10px;
+}
+
+.botao{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.progresso{
+    width:100%;
+    height:25px;
+    background:#ddd;
+    border-radius:20px;
+}
+
+.valor{
+    width:70%;
+    height:100%;
+    background:#22c55e;
+    border-radius:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="topo">
+<h1>EduQuest</h1>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>Olá, Aluno!</h2>
+
+<p><strong>ID:</strong> EDU0001</p>
+<p><strong>Nível:</strong> 1</p>
+<p><strong>Pontos:</strong> 0</p>
+<p><strong>Moedas:</strong> 0</p>
+</div>
+
+<div class="card">
+
+<h3>Progresso Geral</h3>
+
+<div class="progresso">
+<div class="valor"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Matérias</h3>
+
+<div class="botoes">
+
+<a class="botao" href="#">
+Matemática
+</a>
+
+<a class="botao" href="#">
+Português
+</a>
+
+<a class="botao" href="#">
+Ciências
+</a>
+
+<a class="botao" href="#">
+História
+</a>
+
+<a class="botao" href="#">
+Geografia
+</a>
+
+<a class="botao" href="#">
+Inglês
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Conquistas</h3>
+
+<p>🏆 Nenhuma conquista ainda.</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
