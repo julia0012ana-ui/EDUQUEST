@@ -1,220 +1,111 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
-<title>Cadastro - Edu Quest</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+import {
+getAuth,
+createUserWithEmailAndPassword
 }
+from
+"https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
-body{
-    min-height:100vh;
-    background:linear-gradient(135deg,#0A1128,#001F54,#034078);
-    display:flex;
-    justify-content:center;
-    align-items:center;
+import {
+getFirestore,
+doc,
+setDoc,
+collection,
+getDocs
 }
+from
+"https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-.container{
-    width:90%;
-    max-width:500px;
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(15px);
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 0 20px rgba(0,0,0,0.3);
-}
+const firebaseConfig = {
+  apiKey: "AIzaSyAreRxD3neyPB3Zr-5_xfs1wJ_HnDUitDQ",
+  authDomain: "eduquest-v2-f8b06.firebaseapp.com",
+  projectId: "eduquest-v2-f8b06",
+  storageBucket: "eduquest-v2-f8b06.firebasestorage.app",
+  messagingSenderId: "488558905857",
+  appId: "1:488558905857:web:374e8689380c920588ce00"
+};
 
-h1{
-    text-align:center;
-    color:white;
-    margin-bottom:10px;
-}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-.sub{
-    text-align:center;
-    color:#ddd;
-    margin-bottom:25px;
-}
+document
+.getElementById("cadastroForm")
+.addEventListener("submit", criarConta);
 
-label{
-    display:block;
-    color:white;
-    margin-bottom:5px;
-    margin-top:10px;
-}
+async function criarConta(e){
 
-input, select{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    margin-bottom:10px;
-}
+    e.preventDefault();
 
-.botao{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    background:#00BFFF;
-    color:white;
-    font-size:17px;
-    font-weight:bold;
-    margin-top:10px;
-    cursor:pointer;
-}
+    const nome =
+    document.getElementById("nome").value;
 
-.botao:hover{
-    background:#0099cc;
-}
+    const email =
+    document.getElementById("email").value;
 
-#resultado{
-    margin-top:20px;
-    text-align:center;
-    color:#90ee90;
-    font-weight:bold;
-}
+    const senha =
+    document.getElementById("senha").value;
 
-.voltar{
-    text-align:center;
-    margin-top:20px;
-}
+    try{
 
-.voltar a{
-    color:white;
-    text-decoration:none;
-}
+        const userCredential =
+        await createUserWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
 
-.idGerado{
-    margin-top:15px;
-    background:white;
-    color:#034078;
-    padding:15px;
-    border-radius:10px;
-    font-size:20px;
-    font-weight:bold;
-}
+        const user = userCredential.user;
 
-</style>
-</head>
+        const usuarios =
+        await getDocs(
+            collection(db,"usuarios")
+        );
 
-<body>
+        const numero =
+        usuarios.size + 1;
 
-<div class="container">
+        const idAluno =
+        "EDU" +
+        numero.toString().padStart(4,"0");
 
-<h1>🎓 Edu Quest</h1>
+        await setDoc(
+            doc(db,"usuarios",user.uid),
+            {
+                nome:nome,
+                email:email,
+                idAluno:idAluno,
+                pontos:0,
+                nivel:1,
+                moedas:0
+            }
+        );
 
-<p class="sub">
-Crie sua conta para começar a aprender
-</p>
+        document.getElementById(
+        "resultado").innerHTML =
 
-<label>Nome Completo</label>
-<input type="text" id="nome">
+        `
+        <h3>Conta criada com sucesso!</h3>
 
-<label>Turma</label>
-<input type="text" id="turma" placeholder="Ex: 2A">
+        <p>Seu ID é:</p>
 
-<label>Série</label>
-<select id="serie">
-<option>6º Ano</option>
-<option>7º Ano</option>
-<option>8º Ano</option>
-<option>9º Ano</option>
-<option>1º Ensino Médio</option>
-<option>2º Ensino Médio</option>
-<option>3º Ensino Médio</option>
-</select>
+        <h1>${idAluno}</h1>
 
-<label>E-mail</label>
-<input type="email" id="email" placeholder="Digite seu e-mail">
-
-<label>Senha</label>
-<input type="password" id="senha">
-
-<label>Confirmar Senha</label>
-<input type="password" id="confirmarSenha">
-
-<button class="botao" onclick="criarConta()">
-Criar Conta
-</button>
-
-<div id="resultado"></div>
-
-<div class="voltar">
-<a href="login-aluno.html">← Voltar para Login</a>
-</div>
-
-</div>
-
-<script>
-
-function criarConta(){
-
-    let nome = document.getElementById("nome").value;
-
-    let turma = document.getElementById("turma").value;
-
-    let serie = document.getElementById("serie").value;
-
-    let email = document.getElementById("email").value;
-
-    let senha = document.getElementById("senha").value;
-
-    let confirmar = document.getElementById("confirmarSenha").value;
-
-    if(
-        nome === "" ||
-        turma === "" ||
-        email === "" ||
-        senha === ""
-    ){
-
-        alert("Preencha todos os campos.");
-        return;
+        <p>Anote esse ID.</p>
+        `;
 
     }
+    catch(erro){
 
-    if(senha !== confirmar){
+        document.getElementById(
+        "resultado").innerHTML =
 
-        alert("As senhas não coincidem.");
-        return;
-
+        `
+        <p style="color:red;">
+        ${erro.message}
+        </p>
+        `;
     }
-
-    let numero = Math.floor(Math.random() * 999999);
-
-    let idAluno = "EQ-" +
-    numero.toString().padStart(6,"0");
-
-    document.getElementById("resultado").innerHTML = `
-
-    ✅ Conta criada com sucesso!
-
-    <div class="idGerado">
-        ${idAluno}
-    </div>
-
-    Nome: ${nome}<br>
-    Turma: ${turma}<br>
-    Série: ${serie}<br>
-    E-mail: ${email}<br><br>
-
-    Guarde este ID para acessar sua conta.
-
-    `;
-
 }
-
-</script>
-
-</body>
-</html>
