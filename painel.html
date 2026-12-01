@@ -3,140 +3,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Painel EduQuest</title>
+<title>Painel - EduQuest</title>
 
 <style>
 
-body{
+*{
     margin:0;
-    font-family:Arial;
-    background:#f4f6f9;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
 
-.topo{
-    background:#2563eb;
+body{
+    background:#f1f5f9;
+}
+
+header{
+    background:#1e3a8a;
     color:white;
     padding:20px;
-    text-align:center;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
 }
 
 .container{
-    width:90%;
-    max-width:1000px;
-    margin:auto;
-    padding:20px;
+    width:95%;
+    max-width:1200px;
+    margin:20px auto;
+}
+
+.perfil{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.info h2{
+    color:#1e3a8a;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:20px;
 }
 
 .card{
     background:white;
     padding:20px;
-    border-radius:12px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h3{
+    color:#2563eb;
+}
+
+.progresso{
+    background:white;
+    border-radius:15px;
+    padding:20px;
     margin-bottom:20px;
     box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
 
-.botoes{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-    gap:10px;
-}
-
-.botao{
-    background:#2563eb;
-    color:white;
-    padding:15px;
-    text-align:center;
-    border-radius:10px;
-    text-decoration:none;
-}
-
-.progresso{
-    width:100%;
-    height:25px;
+.barra{
     background:#ddd;
+    height:25px;
     border-radius:20px;
+    overflow:hidden;
 }
 
-.valor{
-    width:70%;
+.barra-interna{
     height:100%;
+    width:65%;
     background:#22c55e;
-    border-radius:20px;
+}
+
+.materias{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.materia{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    text-decoration:none;
+    color:black;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:.3s;
+}
+
+.materia:hover{
+    transform:scale(1.03);
+}
+
+.ranking{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.ranking ul{
+    margin-top:10px;
+    list-style:none;
+}
+
+.ranking li{
+    padding:8px;
+}
+
+button{
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
 }
 
 </style>
 </head>
 <body>
 
-<div class="topo">
-<h1>EduQuest</h1>
+<header>
+
+<div class="logo">
+📚 EduQuest
 </div>
+
+<button onclick="logout()">
+Sair
+</button>
+
+</header>
 
 <div class="container">
 
-<div class="card">
-<h2>Olá, Aluno!</h2>
+<div class="perfil">
 
-<p><strong>ID:</strong> EDU0001</p>
-<p><strong>Nível:</strong> 1</p>
-<p><strong>Pontos:</strong> 0</p>
-<p><strong>Moedas:</strong> 0</p>
+<div class="info">
+<h2>Olá, Ana Julia!</h2>
+<p>ID: EDU0001</p>
+<p>Nível: 3</p>
+</div>
+
+<div>
+<h2>🪙 150</h2>
+<p>Moedas EduQuest</p>
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>🏆 Pontos</h3>
+<h2>1250</h2>
 </div>
 
 <div class="card">
+<h3>⭐ Nível</h3>
+<h2>3</h2>
+</div>
 
-<h3>Progresso Geral</h3>
+<div class="card">
+<h3>✅ Acertos</h3>
+<h2>84%</h2>
+</div>
+
+<div class="card">
+<h3>🔥 Sequência</h3>
+<h2>12 dias</h2>
+</div>
+
+</div>
 
 <div class="progresso">
-<div class="valor"></div>
+
+<h3>Progresso para o próximo nível</h3>
+
+<br>
+
+<div class="barra">
+<div class="barra-interna"></div>
+</div>
+
+<p>65%</p>
+
+</div>
+
+<h2>📚 Escolha uma matéria</h2>
+
+<br>
+
+<div class="materias">
+
+<a href="#" class="materia">
+➕ Matemática
+</a>
+
+<a href="#" class="materia">
+📖 Português
+</a>
+
+<a href="#" class="materia">
+🔬 Ciências
+</a>
+
+<a href="#" class="materia">
+🌎 Geografia
+</a>
+
+<a href="#" class="materia">
+🏰 História
+</a>
+
+<a href="#" class="materia">
+🇬🇧 Inglês
+</a>
+
+<a href="#" class="materia">
+⚗️ Química
+</a>
+
+<a href="#" class="materia">
+🧬 Biologia
+</a>
+
+<a href="#" class="materia">
+🚀 Física
+</a>
+
+</div>
+
+<div class="ranking">
+
+<h2>🥇 Ranking da Escola</h2>
+
+<ul>
+
+<li>🥇 João - 1500 pontos</li>
+
+<li>🥈 Maria - 1400 pontos</li>
+
+<li>🥉 Ana Julia - 1250 pontos</li>
+
+<li>4º Pedro - 1200 pontos</li>
+
+<li>5º Lucas - 1100 pontos</li>
+
+</ul>
+
 </div>
 
 </div>
 
-<div class="card">
+<script>
 
-<h3>Matérias</h3>
+function logout(){
+    window.location.href = "login-aluno.html";
+}
 
-<div class="botoes">
-
-<a class="botao" href="#">
-Matemática
-</a>
-
-<a class="botao" href="#">
-Português
-</a>
-
-<a class="botao" href="#">
-Ciências
-</a>
-
-<a class="botao" href="#">
-História
-</a>
-
-<a class="botao" href="#">
-Geografia
-</a>
-
-<a class="botao" href="#">
-Inglês
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h3>Conquistas</h3>
-
-<p>🏆 Nenhuma conquista ainda.</p>
-
-</div>
-
-</div>
+</script>
 
 </body>
 </html>
