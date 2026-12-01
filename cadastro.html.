@@ -1,22 +1,133 @@
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduQuest - Cadastro</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    background:white;
+    width:400px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#1e3a8a;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#mensagem{
+    margin-top:20px;
+    text-align:center;
+}
+
+.idAluno{
+    color:green;
+    font-size:24px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>EduQuest</h1>
+
+<form id="cadastroForm">
+
+<input
+type="text"
+id="nome"
+placeholder="Nome Completo"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="E-mail"
+required>
+
+<input
+type="password"
+id="senha"
+placeholder="Senha (mínimo 6 caracteres)"
+required>
+
+<button type="submit">
+Criar Conta
+</button>
+
+</form>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 
 import {
-getAuth,
-createUserWithEmailAndPassword
+    getAuth,
+    createUserWithEmailAndPassword
 }
-from
-"https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-setDoc,
-collection,
-getDocs
+    getFirestore,
+    doc,
+    setDoc,
+    getDocs,
+    collection
 }
-from
-"https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAreRxD3neyPB3Zr-5_xfs1wJ_HnDUitDQ",
@@ -28,84 +139,106 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
-document
-.getElementById("cadastroForm")
-.addEventListener("submit", criarConta);
+const formulario =
+document.getElementById("cadastroForm");
 
-async function criarConta(e){
+formulario.addEventListener(
+"submit",
+async (e)=>{
 
-    e.preventDefault();
+e.preventDefault();
 
-    const nome =
-    document.getElementById("nome").value;
+const nome =
+document.getElementById("nome").value;
 
-    const email =
-    document.getElementById("email").value;
+const email =
+document.getElementById("email").value;
 
-    const senha =
-    document.getElementById("senha").value;
+const senha =
+document.getElementById("senha").value;
 
-    try{
+try{
 
-        const userCredential =
-        await createUserWithEmailAndPassword(
-            auth,
-            email,
-            senha
-        );
+const credencial =
+await createUserWithEmailAndPassword(
+auth,
+email,
+senha
+);
 
-        const user = userCredential.user;
+const user =
+credencial.user;
 
-        const usuarios =
-        await getDocs(
-            collection(db,"usuarios")
-        );
+const usuarios =
+await getDocs(
+collection(db,"usuarios")
+);
 
-        const numero =
-        usuarios.size + 1;
+const quantidade =
+usuarios.size + 1;
 
-        const idAluno =
-        "EDU" +
-        numero.toString().padStart(4,"0");
+const idAluno =
+"EDU" +
+quantidade
+.toString()
+.padStart(4,"0");
 
-        await setDoc(
-            doc(db,"usuarios",user.uid),
-            {
-                nome:nome,
-                email:email,
-                idAluno:idAluno,
-                pontos:0,
-                nivel:1,
-                moedas:0
-            }
-        );
-
-        document.getElementById(
-        "resultado").innerHTML =
-
-        `
-        <h3>Conta criada com sucesso!</h3>
-
-        <p>Seu ID é:</p>
-
-        <h1>${idAluno}</h1>
-
-        <p>Anote esse ID.</p>
-        `;
-
-    }
-    catch(erro){
-
-        document.getElementById(
-        "resultado").innerHTML =
-
-        `
-        <p style="color:red;">
-        ${erro.message}
-        </p>
-        `;
-    }
+await setDoc(
+doc(db,"usuarios",user.uid),
+{
+    nome:nome,
+    email:email,
+    idAluno:idAluno,
+    pontos:0,
+    nivel:1,
+    moedas:0,
+    criadoEm:new Date()
 }
+);
+
+document.getElementById(
+"mensagem"
+).innerHTML =
+
+`
+<h2>Conta criada com sucesso!</h2>
+
+<p>Seu ID é:</p>
+
+<div class="idAluno">
+${idAluno}
+</div>
+
+<p>
+Guarde esse ID.
+</p>
+`;
+
+formulario.reset();
+
+}
+catch(erro){
+
+document.getElementById(
+"mensagem"
+).innerHTML =
+
+`
+<p style="color:red;">
+${erro.message}
+</p>
+`;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
